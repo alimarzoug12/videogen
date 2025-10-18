@@ -1,7 +1,7 @@
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
-from generator import generate_video
+from generator import generate_video, get_pipeline
 import torch
 
 app = FastAPI(title="Cloud Video Generator")
@@ -22,13 +22,22 @@ class VideoResponse(BaseModel):
     video_url: str
     status: str = "success"
 
+@app.on_event("startup")
+async def startup_event():
+    # Pre-load model on startup (optional - comment out if causing issues)
+    # try:
+    #     get_pipeline()
+    #     print("Model pre-loaded successfully")
+    # except Exception as e:
+    #     print(f"Model pre-load failed: {e}")
+    pass
+
 @app.post("/generate", response_model=VideoResponse)
 async def generate_video_endpoint(request: VideoRequest):
     try:
         if not request.text.strip():
             raise HTTPException(status_code=400, detail="Prompt cannot be empty")
         
-        # Limit prompt length for performance
         if len(request.text) > 200:
             raise HTTPException(status_code=400, detail="Prompt too long")
         
