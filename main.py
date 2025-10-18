@@ -40,7 +40,7 @@ async def generate_video_endpoint(request: VideoRequest):
 
 @app.get("/")
 def root():
-    return {"message": "íº€ Cloud Video Generator API", "status": "running"}
+    return {"message": "Cloud Video Generator API", "status": "running"}
 
 @app.get("/health")
 def health_check():
