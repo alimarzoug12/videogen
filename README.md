@@ -10,3 +10,4 @@ short_description: “FastAPI + React app for AI text-to-video generation using 
 ---
 
 Check out the configuration reference at https://huggingface.co/docs/hub/spaces-config-reference
+# videogen
